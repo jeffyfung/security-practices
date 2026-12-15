@@ -28,7 +28,7 @@ A deliberately simple but realistic baseline app with authentication and authori
 
 ## Run locally
 
-**API** (http://localhost:5000):
+**API** (http://localhost:8080):
 
 ```bash
 cd secure-api
