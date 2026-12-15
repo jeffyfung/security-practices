@@ -1,0 +1,17 @@
+services:
+  api:
+    build:
+      context: ./secure-api
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      Jwt__Key: ${JWT_KEY:-development-only-signing-key-0123456789abcdef0123456789abcdef0123456789abcdef}
+    ports:
+      - "5000:8080"
+
+  web:
+    build:
+      context: ./web
+    depends_on:
+      - api
+    ports:
+      - "3000:80"

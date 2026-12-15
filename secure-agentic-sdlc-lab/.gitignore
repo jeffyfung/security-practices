@@ -1,0 +1,21 @@
+# .NET
+**/bin/
+**/obj/
+
+# Node
+node_modules/
+dist/
+
+# Environment / secrets
+.env
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Logs
+*.log

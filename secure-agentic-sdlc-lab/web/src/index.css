@@ -1,0 +1,28 @@
+:root {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #1a1a1a;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+}
+
+input {
+  display: block;
+  margin: 0.5rem 0;
+  padding: 0.4rem;
+}
+
+button {
+  padding: 0.4rem 0.8rem;
+}
+
+.error {
+  color: #c0392b;
+}
+
+.hint {
+  color: #666;
+  font-size: 0.85rem;
+}
