@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'secure-agentic-sdlc-lab/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    paths:
+      - 'secure-agentic-sdlc-lab/**'
+      - '.github/workflows/ci.yml'
+
+jobs:
+  api:
+    name: Build & test API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: secure-agentic-sdlc-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore API
+        run: dotnet restore secure-api/SecureApi.csproj
+      - name: Build API
+        run: dotnet build secure-api/SecureApi.csproj --no-restore -c Release
+      - name: Restore tests
+        run: dotnet restore SecureApi.Tests/SecureApi.Tests.csproj
+      - name: Test
+        run: dotnet test SecureApi.Tests/SecureApi.Tests.csproj --no-restore -c Release
+
+  web:
+    name: Build web
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: secure-agentic-sdlc-lab/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build
+
+  docker:
+    name: Build images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images
+        working-directory: secure-agentic-sdlc-lab
+        run: docker compose build
